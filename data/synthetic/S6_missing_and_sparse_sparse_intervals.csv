@@ -1,0 +1,7 @@
+series_id,start,end,interval_type
+ts_00,422,440,missing
+ts_05,250,268,zero
+ts_10,354,372,missing
+ts_15,174,192,zero
+ts_20,110,128,missing
+ts_25,377,395,zero

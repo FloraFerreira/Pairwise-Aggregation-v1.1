@@ -1,0 +1,93 @@
+{
+  "config_name": "synthetic_main_v1_1",
+  "method_version": "1.1",
+  "preprocessing": {
+    "input_layout": "rows_are_timestamps_columns_are_series",
+    "normalization": "zscore_per_original_series_once",
+    "missing_values": "preserve_nan_no_imputation",
+    "renormalize_after_merge": false
+  },
+  "similarity": {
+    "method": "pearson",
+    "use_absolute_correlation": false,
+    "correlation_threshold": 0.8,
+    "min_periods": 3,
+    "candidate_order": "descending_correlation_then_deterministic_ids"
+  },
+  "aggregation": {
+    "operator": "sum",
+    "max_cluster_size": 8
+  },
+  "preservation": {
+    "metric": "f1",
+    "f1_threshold": 0.9,
+    "event_matching_tolerance_steps": 1,
+    "reference": "union_of_original_member_matrix_profile_events"
+  },
+  "detector": {
+    "implementation": "STUMPY Matrix Profile",
+    "window_length": 5,
+    "normalize": false,
+    "event_mapping": "start",
+    "threshold_method": "fixed_cluster_size_specific_Q95",
+    "calibration_replicates": 2000,
+    "calibration_correlation_rho": 0.85,
+    "thresholds_by_cluster_size": {
+      "1": 2.01264,
+      "2": 2.98837,
+      "3": 3.79907,
+      "4": 4.52194,
+      "5": 5.14982,
+      "6": 5.81645,
+      "7": 6.34213,
+      "8": 6.87036
+    }
+  },
+  "multi_seed_validation": {
+    "scenarios": [
+      "S1_shared_positive",
+      "S5_heterogeneous_scales"
+    ],
+    "data_seeds": [
+      20261211,
+      20261212,
+      20261213,
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219,
+      20261220,
+      20261221,
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238,
+      20261239,
+      20261240
+    ],
+    "random_partitions_per_data_seed": 20,
+    "n_series": 30,
+    "n_time_points": 504,
+    "baseline_comparison": "same_target_cluster_count_and_max_cluster_size_8"
+  },
+  "notes": [
+    "Q95 thresholds are specific to the documented synthetic calibration and are not universal.",
+    "Calibration and test seeds must remain separate.",
+    "Detector-derived events are operational pseudo-labels, not independent ground truth."
+  ]
+}

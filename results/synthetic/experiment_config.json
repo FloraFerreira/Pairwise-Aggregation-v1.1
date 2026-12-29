@@ -1,0 +1,30 @@
+{
+  "correlation_threshold": 0.8,
+  "f1_threshold": 0.9,
+  "min_periods": 3,
+  "tolerance_steps": 1,
+  "window_length": 5,
+  "normalize": false,
+  "event_mapping": "start",
+  "cluster_thresholds": {
+    "1": 2.01264,
+    "2": 2.98837,
+    "3": 3.79907,
+    "4": 4.52194,
+    "5": 5.14982,
+    "6": 5.81645,
+    "7": 6.34213,
+    "8": 6.87036
+  },
+  "seed": 20261211,
+  "scenarios": [
+    "S1_shared_positive",
+    "S2_individual_anomalies",
+    "S3_negative_pairs",
+    "S4_weak_relationships",
+    "S5_heterogeneous_scales",
+    "S6_missing_and_sparse",
+    "S7_mixed"
+  ],
+  "primary_evaluation": "per-original-series labels; cluster prediction assigned to each member; normalized input before and after"
+}

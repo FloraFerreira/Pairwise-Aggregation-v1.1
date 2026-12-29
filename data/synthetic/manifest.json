@@ -1,0 +1,74 @@
+{
+  "seed": 20261211,
+  "n_series": 30,
+  "n_time": 504,
+  "frequency": "h",
+  "scenarios": {
+    "S1_shared_positive": {
+      "kind": "positive_groups",
+      "target_corr": 0.85,
+      "shared_events": 2,
+      "individual_events": 0,
+      "missing_rate": 0.0
+    },
+    "S2_individual_anomalies": {
+      "kind": "positive_groups",
+      "target_corr": 0.85,
+      "shared_events": 0,
+      "individual_events": 2,
+      "missing_rate": 0.0
+    },
+    "S3_negative_pairs": {
+      "kind": "negative_pairs",
+      "target_corr": 0.85,
+      "shared_events": 1,
+      "individual_events": 0,
+      "missing_rate": 0.0
+    },
+    "S4_weak_relationships": {
+      "kind": "independent",
+      "target_corr": null,
+      "shared_events": 0,
+      "individual_events": 1,
+      "missing_rate": 0.0
+    },
+    "S5_heterogeneous_scales": {
+      "kind": "positive_groups",
+      "target_corr": 0.85,
+      "shared_events": 1,
+      "individual_events": 0,
+      "missing_rate": 0.0,
+      "heterogeneous_scales": true
+    },
+    "S6_missing_and_sparse": {
+      "kind": "positive_groups",
+      "target_corr": 0.85,
+      "shared_events": 1,
+      "individual_events": 0,
+      "missing_rate": 0.12,
+      "sparse_stretches": true
+    },
+    "S7_mixed": {
+      "kind": "mixed",
+      "target_corr": 0.85,
+      "shared_events": 1,
+      "individual_events": 1,
+      "missing_rate": 0.05
+    }
+  },
+  "anomaly_types": [
+    "point",
+    "level_shift",
+    "collective",
+    "variance",
+    "seasonal"
+  ],
+  "notes": [
+    "Anomaly labels identify injected points; missing observations are NaN.",
+    "Point anomalies have an effective duration of one observation.",
+    "Shared events reuse event_id across affected series.",
+    "Scale heterogeneity uses positive multipliers only.",
+    "S3 is designed around anti-correlated pairs, not a group in which every pair is negative.",
+    "Sparse interval metadata records end-exclusive positions and is exported per scenario."
+  ]
+}
